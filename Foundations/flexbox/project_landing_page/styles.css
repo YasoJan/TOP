@@ -1,0 +1,212 @@
+/********************************
+* AUTHOR: YASIN ZAHIR
+
+* LANDING PAGE
+
+* CREATED: 12/5/2026
+********************************/
+
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: "Roboto";
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  margin: 0;
+  background-color: #1f2937;
+}
+h1 {
+  font-size: 42px;
+  margin: 0;
+}
+h2,
+blockquote {
+  font-size: 32px;
+}
+h3 {
+  font-size: 24px;
+}
+p {
+  font-size: 18px;
+}
+li {
+  font-size: 18px;
+  color: #b4b8bf;
+}
+blockquote {
+  font-weight: 150;
+  font-style: italic;
+  padding: 0;
+  margin: 0;
+}
+.hero-section {
+  display: flex;
+  max-width: 100%;
+  flex-direction: column;
+  gap: 100px;
+  padding: 100px 200px;
+  padding-top: 0;
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hero-header ul {
+  display: flex;
+  align-items: center;
+  list-style-type: none;
+  display: flex;
+  gap: 15px;
+  padding: 0;
+  flex-shrink: 0;
+}
+.hero-header a:hover {
+  color: #f9fafb;
+  cursor: pointer;
+}
+.hero-left {
+  flex-wrap: wrap;
+  width: 40%;
+}
+.hero-bottom {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  gap: 50px;
+  justify-content: space-between;
+}
+button {
+  background-color: #3b82f6;
+  color: #f5f9ff;
+  min-height: 35px;
+  width: 120px;
+  text-align: center;
+  border-radius: 7px;
+  border-style: none;
+  box-shadow: 0 1px 4px;
+}
+button:hover {
+  cursor: pointer;
+  background-color: white;
+  color: #3b82f6;
+  box-shadow: 0 1px 4px;
+}
+
+.hero-right {
+  display: flex;
+  width: 60%;
+  margin: 0;
+  justify-content: center;
+  align-items: center;
+  background-color: #6d747d;
+}
+.main-content {
+  display: flex;
+  flex-direction: column;
+}
+.info-section,
+.testimonial-section,
+.cta-section {
+  background-color: #ffffff;
+  min-height: 450px;
+}
+
+.info-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.info-img-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 17%;
+  gap: 20px;
+}
+.info-imgs {
+  display: flex;
+  justify-content: center;
+}
+span {
+  display: block;
+  text-wrap: wrap;
+  text-align: center;
+  width: 50%;
+}
+.info-img {
+  border: 4px solid #3b82f6;
+  border-radius: 25px;
+  width: 180px;
+  height: 185px;
+}
+.testimonial-section {
+  background-color: #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.quote {
+  text-wrap: wrap;
+  max-width: 50%;
+}
+.testimonial-section p {
+  justify-self: flex-end;
+  width: fit-content;
+  font-weight: 900;
+}
+.cta-section,
+.cta-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.cta-section {
+  margin: 0;
+}
+.cta-banner {
+  background-color: #3b82f6;
+  width: 75%;
+  display: flex;
+  gap: 30px;
+  height: 125px;
+  justify-content: center;
+  border-radius: 12px;
+}
+.cta-statement {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-self: center;
+  height: min-content;
+  gap: 5px;
+  width: 50%;
+}
+.cta-statement h3,
+.cta-statement p {
+  margin: 0;
+  color: #ffffff;
+}
+.cta-statement p {
+  color: #91b4f0;
+}
+.cta-statement-and-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 65%;
+}
+.footer {
+  flex-basis: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
