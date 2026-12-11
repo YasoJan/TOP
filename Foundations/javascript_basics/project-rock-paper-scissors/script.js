@@ -1,7 +1,7 @@
 // Create a new function named getComputerChoice
 
 const getComputerChoice = () => {
-  let randNum = Math.floor(Math.random() * 4) + 1;
+  let randNum = Math.floor(Math.random() * 3) + 1;
   if (randNum === 1) return "rock";
   else if (randNum === 2) return "paper";
   return "scissors";
@@ -19,9 +19,6 @@ Create two new variables named humanScore and computerScore in the global scope.
 Initialize those variables with the value of 0.
 */
 
-let humanScore = 0;
-let computerScore = 0;
-
 /*
 Your game will be played round by round. You will write a function that takes the human and computer player choices as arguments, plays a single round, increments the round winner’s score and logs a winner announcement.
 
@@ -33,6 +30,8 @@ Increment the humanScore or computerScore variable based on the round winner.
 */
 
 const playRound = (humanChoice, computerChoice) => {
+  let humanScore = 0;
+  let computerScore = 0;
   humanChoice = humanChoice.toLowerCase();
   if (humanChoice == "rock") {
     if (computerChoice == "rock") {
