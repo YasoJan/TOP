@@ -1,3 +1,11 @@
+/*
+* Author: Yasin Zahir
+
+* Date: Dec. 11, 2026
+
+* Program: Rock, Paper, Scissors
+*/
+
 // Create a new function named getComputerChoice
 
 const getComputerChoice = () => {
@@ -29,50 +37,6 @@ Write the code for your playRound function to console.log a string value represe
 Increment the humanScore or computerScore variable based on the round winner.
 */
 
-const playRound = (humanChoice, computerChoice) => {
-  let humanScore = 0;
-  let computerScore = 0;
-  humanChoice = humanChoice.toLowerCase();
-  if (humanChoice == "rock") {
-    if (computerChoice == "rock") {
-      console.log("TIE");
-      humanScore += 1;
-      computerScore += 1;
-    } else if (computerChoice == "paper") {
-      console.log("YOU LOOSE! PAPER BEATS ROCK");
-      computerScore += 1;
-    } else if (computerChoice == "scissors") {
-      console.log("YOU WIN! ROCK BEATS SCISSORS");
-      humanScore += 1;
-    }
-  } else if (humanChoice == "paper") {
-    if (computerChoice == "rock") {
-      console.log("YOU WIN! PAPER BEATS ROCK");
-      humanScore += 1;
-    } else if (computerChoice == "paper") {
-      console.log("TIE!");
-      computerScore += 1;
-      humanScore += 1;
-    } else if (computerChoice == "scissors") {
-      console.log("YOU LOOSE! SCISSORS BEATS PAPER");
-      computerScore += 1;
-    }
-  } else {
-    // humanChoice == scissors
-    if (computerChoice == "rock") {
-      console.log("YOU LOOSE! ROCK BEATS SCISSORS");
-      computerScore += 1;
-    } else if (computerChoice == "paper") {
-      console.log("YOU WIN! SCISSORS BEATS PAPER");
-      humanScore += 1;
-    } else if (computerChoice == "scissors") {
-      console.log("TIE!");
-      computerScore += 1;
-      humanScore += 1;
-    }
-  }
-};
-
 /*
 Your game will play 5 rounds. You will write a function named playGame that calls playRound to play 5 rounds, keeps track of the scores and declares a winner at the end.
 
@@ -83,6 +47,49 @@ Play 5 rounds by calling playRound 5 times.
 */
 
 const playGame = () => {
+  let humanScore = 0;
+  let computerScore = 0;
+  const playRound = (humanChoice, computerChoice) => {
+    humanChoice = humanChoice.toLowerCase();
+    if (humanChoice == "rock") {
+      if (computerChoice == "rock") {
+        console.log("TIE");
+        humanScore += 1;
+        computerScore += 1;
+      } else if (computerChoice == "paper") {
+        console.log("YOU LOOSE! PAPER BEATS ROCK");
+        computerScore += 1;
+      } else if (computerChoice == "scissors") {
+        console.log("YOU WIN! ROCK BEATS SCISSORS");
+        humanScore += 1;
+      }
+    } else if (humanChoice == "paper") {
+      if (computerChoice == "rock") {
+        console.log("YOU WIN! PAPER BEATS ROCK");
+        humanScore += 1;
+      } else if (computerChoice == "paper") {
+        console.log("TIE!");
+        computerScore += 1;
+        humanScore += 1;
+      } else if (computerChoice == "scissors") {
+        console.log("YOU LOOSE! SCISSORS BEATS PAPER");
+        computerScore += 1;
+      }
+    } else {
+      // humanChoice == scissors
+      if (computerChoice == "rock") {
+        console.log("YOU LOOSE! ROCK BEATS SCISSORS");
+        computerScore += 1;
+      } else if (computerChoice == "paper") {
+        console.log("YOU WIN! SCISSORS BEATS PAPER");
+        humanScore += 1;
+      } else if (computerChoice == "scissors") {
+        console.log("TIE!");
+        computerScore += 1;
+        humanScore += 1;
+      }
+    }
+  };
   for (let i = 0; i < 5; i++) {
     playRound(getHumanChoice(), getComputerChoice());
     console.log(`HUMAN SCORE: ${humanScore}`);
