@@ -20,8 +20,8 @@ const admissions = (() => {
     person == people[people.length - 1] ? person + "." : person + ", ";
 
   const lastRefusedPerson = (person, refuseList) =>
-    (person == "Phill" || person == "Lola") &&
-    (refuseList.includes("Phill") || refuseList.includes("Lola"))
+    (person == "Phil" || person == "Lola") &&
+    (refuseList.includes("Phil") || refuseList.includes("Lola"))
       ? person + "."
       : person + ", ";
 
@@ -35,6 +35,7 @@ const admissions = (() => {
       : (admitted.textContent += lastAdmittedPerson(person));
   }
 })();
+
 // Use the for loop to output even numbers from 2 to 10.
 
 for (let i = 2; i <= 10; i += 2) {
@@ -67,10 +68,15 @@ Here we can assume that the visitor only inputs numbers. There’s no need to im
 const isGreaterThan100 = (() => {
   let isValidNum = null;
   do {
+    let cancelProgram = prompt("type CANCEL to cancel the program: ");
+    if (cancelProgram == "cancel") {
+      console.log("TERMINATING PROGRAM");
+      break;
+    }
     let num = prompt("Enter a number greater than 100: ");
     isValidNum = num > 100;
     isValidNum ? console.log("Great!") : console.log("ERROR!");
-  } while (!isValidNum);
+  } while (!isValidNum && cancelProgram.toLowerCase() != "cancel");
 })();
 
 /*
@@ -100,7 +106,6 @@ const primeNums = (() => {
     "Enter a number (n) from 2-n to see if its a prime number: ",
   );
   for (let i = 2; i <= num; i++) {
-    console.log(`Number: ${i}\n Is Prime: ${isPrime(i)}`);
-    console.log("\n");
+    isPrime(i) ? console.log(`Number: ${i} is a prime number`) : "";
   }
 })();
