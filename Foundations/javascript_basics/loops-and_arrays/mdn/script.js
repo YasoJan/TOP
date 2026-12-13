@@ -67,8 +67,9 @@ Here we can assume that the visitor only inputs numbers. There’s no need to im
 
 const isGreaterThan100 = (() => {
   let isValidNum = null;
+  let cancelProgram = null;
   do {
-    let cancelProgram = prompt("type CANCEL to cancel the program: ");
+    cancelProgram = prompt("type CANCEL to cancel the program: ");
     if (cancelProgram == "cancel") {
       console.log("TERMINATING PROGRAM");
       break;
