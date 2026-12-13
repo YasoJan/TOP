@@ -72,7 +72,7 @@ const isGreaterThan100 = (() => {
     cancelProgram = prompt("type CANCEL to cancel the program: ");
     if (cancelProgram == "cancel") {
       console.log("TERMINATING PROGRAM");
-      break;
+      return;
     }
     let num = prompt("Enter a number greater than 100: ");
     isValidNum = num > 100;
