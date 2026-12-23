@@ -18,7 +18,7 @@ const getComputerChoice = () => {
 //Create a new function named getHumanChoice.
 // Write the code so that getHumanChoice will return one of the valid choices depending on what the user inputs.
 
-const getHumanChoice = () => prompt("Enter choice (rock, paper, scissors)");
+
 
 /*
 Your game will keep track of the players score. You will write variables to keep track of the players score.
@@ -47,59 +47,83 @@ Play 5 rounds by calling playRound 5 times.
 */
 
 const playGame = () => {
+  const rockButton = document.createElement("button");
+  const paperButton = document.createElement("button");
+  const scissorsButton = document.createElement("button");
+  const body = document.querySelector("body");
+
+  body.appendChild(rockButton);
+  body.appendChild(paperButton);
+  body.appendChild(scissorsButton);
+
+  rockButton.textContent = "ROCK";
+  paperButton.textContent = "PAPER";
+  scissorsButton.textContent = "SCISSORS";
+
   let humanScore = 0;
   let computerScore = 0;
+
+
   const playRound = (humanChoice, computerChoice) => {
+        if(humanScore + computerScore == 5){
+      if(humanScore > computerScore) alert("YOU WIN GAME!")
+      else if(humanScore < computerScore) alert("YOU LOOSE GAME!")
+      else alert("YOU TIE GAME!");
+  }
     humanChoice = humanChoice.toLowerCase();
     if (humanChoice == "rock") {
       if (computerChoice == "rock") {
-        console.log("TIE");
+        alert("TIE");
         humanScore += 1;
         computerScore += 1;
       } else if (computerChoice == "paper") {
-        console.log("YOU LOOSE! PAPER BEATS ROCK");
+        alert("YOU LOOSE! PAPER BEATS ROCK");
         computerScore += 1;
       } else if (computerChoice == "scissors") {
-        console.log("YOU WIN! ROCK BEATS SCISSORS");
+        alert("YOU WIN! ROCK BEATS SCISSORS");
         humanScore += 1;
       }
     } else if (humanChoice == "paper") {
       if (computerChoice == "rock") {
-        console.log("YOU WIN! PAPER BEATS ROCK");
+        alert("YOU WIN! PAPER BEATS ROCK");
         humanScore += 1;
       } else if (computerChoice == "paper") {
-        console.log("TIE!");
+        alert("TIE!");
         computerScore += 1;
         humanScore += 1;
       } else if (computerChoice == "scissors") {
-        console.log("YOU LOOSE! SCISSORS BEATS PAPER");
+        alert("YOU LOOSE! SCISSORS BEATS PAPER");
         computerScore += 1;
       }
     } else {
       // humanChoice == scissors
       if (computerChoice == "rock") {
-        console.log("YOU LOOSE! ROCK BEATS SCISSORS");
+        alert("YOU LOOSE! ROCK BEATS SCISSORS");
         computerScore += 1;
       } else if (computerChoice == "paper") {
-        console.log("YOU WIN! SCISSORS BEATS PAPER");
+        alert("YOU WIN! SCISSORS BEATS PAPER");
         humanScore += 1;
       } else if (computerChoice == "scissors") {
-        console.log("TIE!");
+        alert("TIE!");
         computerScore += 1;
         humanScore += 1;
       }
     }
   };
+
+  /*
   for (let i = 0; i < 5; i++) {
     playRound(getHumanChoice(), getComputerChoice());
     console.log(`HUMAN SCORE: ${humanScore}`);
     console.log(`COMPUTER SCORE: ${computerScore}`);
   }
-  humanScore > computerScore
-    ? console.log("YOU WIN GAME!")
-    : humanScore < computerScore
-      ? console.log("YOU LOOSE GAME!")
-      : console.log("YOU TIE GAME!");
+  */
+
+    rockButton.addEventListener("click", () => playRound("rock", getComputerChoice()));
+    paperButton.addEventListener("click", () => playRound("paper", getComputerChoice()));
+    scissorsButton.addEventListener("click", () => playRound("scissors", getComputerChoice()));
+
+
 };
 
 playGame();
