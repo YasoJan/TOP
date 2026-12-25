@@ -102,8 +102,6 @@ const playGame = (() => {
     if (humanChoice == "rock") {
       if (computerChoice == "rock") {
         winnerAnnouncement = ("TIE");
-        humanScore += 1;
-        computerScore += 1;
       } else if (computerChoice == "paper") {
         winnerAnnouncement = ("YOU LOOSE! PAPER BEATS ROCK");
         computerScore += 1;
@@ -117,8 +115,6 @@ const playGame = (() => {
         humanScore += 1;
       } else if (computerChoice == "paper") {
         winnerAnnouncement = ("TIE!");
-        computerScore += 1;
-        humanScore += 1;
       } else if (computerChoice == "scissors") {
         winnerAnnouncement = ("YOU LOOSE! SCISSORS BEATS PAPER");
         computerScore += 1;
@@ -133,8 +129,6 @@ const playGame = (() => {
         humanScore += 1;
       } else if (computerChoice == "scissors") {
         winnerAnnouncement = ("TIE!");
-        computerScore += 1;
-        humanScore += 1;
       }
     }
     humanScoreH3.textContent = `Human Score: ${humanScore}`;
@@ -154,28 +148,19 @@ const playGame = (() => {
       
       rockButton.addEventListener("click", () =>
       {
-        if (humanScore == 5 || computerScore == 5) {
-          rockButton.removeEventListener("click", () => playRoundClick("rock"))
-         } 
-         else{
+        if (humanScore < 5 && computerScore < 5) {
           playRoundClick("rock");
          }
       });
     paperButton.addEventListener("click", () => 
       {
-        if (humanScore == 5 || computerScore == 5) {
-          paperButton.removeEventListener("click", () => playRoundClick("paper"))
-         } 
-         else {
-            playRoundClick("paper");
-          }
+        if (humanScore < 5 && computerScore < 5) {
+          playRoundClick("paper");
+        }
       });
     scissorsButton.addEventListener("click", () => 
       {
-         if (humanScore == 5 || computerScore == 5) {
-          scissorsButton.removeEventListener("click", () => playRoundClick("scissors"))
-          } 
-          else {
+         if (humanScore < 5 && computerScore < 5) {
             playRoundClick("scissors");
           }
       });
