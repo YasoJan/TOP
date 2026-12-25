@@ -150,32 +150,34 @@ const playGame = (() => {
     }
     
   };
-    if(humanScore == 5 || computerScore == 5){
-      rockButton.removeEventListener("click", () => 
+    const playRoundClick = (element) => playRound(element, getComputerChoice());
+      
+      rockButton.addEventListener("click", () =>
       {
-        playRound("rock", getComputerChoice());
-      });
-    paperButton.removeEventListener("click", () => 
-      {
-        playRound("paper", getComputerChoice());
-      });
-    scissorsButton.removeEventListener("click", () => 
-      {
-        playRound("scissors", getComputerChoice());
-      });
-    }
-    
-    rockButton.addEventListener("click", () => 
-      {
-        (humanScore == 5 || computerScore == 5) ? rockButton.removeEventListener("click", () => playRound("rock", getComputerChoice)) : playRound("rock", getComputerChoice());
+        if (humanScore == 5 || computerScore == 5) {
+          rockButton.removeEventListener("click", () => playRoundClick("rock"))
+         } 
+         else{
+          playRoundClick("rock");
+         }
       });
     paperButton.addEventListener("click", () => 
       {
-        (humanScore == 5 || computerScore == 5) ? paperButton.removeEventListener("click", () => playRound("paper", getComputerChoice)) : playRound("paper", getComputerChoice());
+        if (humanScore == 5 || computerScore == 5) {
+          paperButton.removeEventListener("click", () => playRoundClick("paper"))
+         } 
+         else {
+            playRoundClick("paper");
+          }
       });
     scissorsButton.addEventListener("click", () => 
       {
-         (humanScore == 5 || computerScore == 5) ? scissorsButton.removeEventListener("click", () => playRound("scissors", getComputerChoice)) : playRound("scissors", getComputerChoice());
+         if (humanScore == 5 || computerScore == 5) {
+          scissorsButton.removeEventListener("click", () => playRoundClick("scissors"))
+          } 
+          else {
+            playRoundClick("scissors");
+          }
       });
 
 })();
