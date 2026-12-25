@@ -142,25 +142,41 @@ const playGame = (() => {
     if(humanScore == 5 || computerScore == 5){
       winnerAnnouncementH3.style.color = "gold";
       winnerAnnouncement = announceWin();
-      return {playGame, playRound}; // BUG: why isn't this terminating the playGame?
+      winnerAnnouncementH3.textContent =  winnerAnnouncement;
     }
     else{
       winnerAnnouncementH3.style.color = "white";
+      winnerAnnouncementH3.textContent =  winnerAnnouncement;
     }
-    winnerAnnouncementH3.textContent =  winnerAnnouncement;
-  };
     
-    rockButton.addEventListener("click", () => 
+  };
+    if(humanScore == 5 || computerScore == 5){
+      rockButton.removeEventListener("click", () => 
       {
         playRound("rock", getComputerChoice());
       });
-    paperButton.addEventListener("click", () => 
+    paperButton.removeEventListener("click", () => 
       {
         playRound("paper", getComputerChoice());
       });
-    scissorsButton.addEventListener("click", () => 
+    scissorsButton.removeEventListener("click", () => 
       {
         playRound("scissors", getComputerChoice());
       });
+    }
+    
+    rockButton.addEventListener("click", () => 
+      {
+        (humanScore == 5 || computerScore == 5) ? rockButton.removeEventListener("click", () => playRound("rock", getComputerChoice)) : playRound("rock", getComputerChoice());
+      });
+    paperButton.addEventListener("click", () => 
+      {
+        (humanScore == 5 || computerScore == 5) ? paperButton.removeEventListener("click", () => playRound("paper", getComputerChoice)) : playRound("paper", getComputerChoice());
+      });
+    scissorsButton.addEventListener("click", () => 
+      {
+         (humanScore == 5 || computerScore == 5) ? scissorsButton.removeEventListener("click", () => playRound("scissors", getComputerChoice)) : playRound("scissors", getComputerChoice());
+      });
+
 })();
 
