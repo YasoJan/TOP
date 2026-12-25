@@ -46,15 +46,21 @@ Play 5 rounds by calling playRound 5 times.
 
 */
 
-const playGame = () => {
+const playGame = (() => {
+  const buttonDisplay = document.createElement("div");
   const rockButton = document.createElement("button");
   const paperButton = document.createElement("button");
   const scissorsButton = document.createElement("button");
+  const displayDiv = document.createElement("div");
+  buttonDisplay.classList.add("button-display");
+  displayDiv.classList.add("display");
   const body = document.querySelector("body");
 
-  body.appendChild(rockButton);
-  body.appendChild(paperButton);
-  body.appendChild(scissorsButton);
+  body.appendChild(buttonDisplay);
+  buttonDisplay.appendChild(rockButton);
+  buttonDisplay.appendChild(paperButton);
+  buttonDisplay.appendChild(scissorsButton);
+  body.appendChild(displayDiv);
 
   rockButton.textContent = "ROCK";
   paperButton.textContent = "PAPER";
@@ -62,68 +68,99 @@ const playGame = () => {
 
   let humanScore = 0;
   let computerScore = 0;
+  let winnerAnnouncement = null;
 
+  const humanScoreH3 = document.createElement("h3");
+  const computerScoreH3 = document.createElement("h3");
+  const winnerAnnouncementH3 = document.createElement("h3");
+  winnerAnnouncementH3.style.color = "white";
+  displayDiv.appendChild(humanScoreH3);
+  displayDiv.appendChild(computerScoreH3);
+  displayDiv.appendChild(winnerAnnouncementH3);
+
+  humanScoreH3.classList.add("human-score");
+  computerScoreH3.classList.add("computer-score");
+
+  const announceWin = () => {
+    if(humanScore > computerScore) 
+      {
+        return "YOU WIN GAME!";
+      }
+    else if(humanScore < computerScore) 
+      {
+        return "YOU LOOSE GAME!";
+      }
+    else 
+      {
+        return "YOU TIE GAME!";
+      }
+  };
 
   const playRound = (humanChoice, computerChoice) => {
-        if(humanScore + computerScore == 5){
-      if(humanScore > computerScore) alert("YOU WIN GAME!")
-      else if(humanScore < computerScore) alert("YOU LOOSE GAME!")
-      else alert("YOU TIE GAME!");
-  }
+      
     humanChoice = humanChoice.toLowerCase();
     if (humanChoice == "rock") {
       if (computerChoice == "rock") {
-        alert("TIE");
+        winnerAnnouncement = ("TIE");
         humanScore += 1;
         computerScore += 1;
       } else if (computerChoice == "paper") {
-        alert("YOU LOOSE! PAPER BEATS ROCK");
+        winnerAnnouncement = ("YOU LOOSE! PAPER BEATS ROCK");
         computerScore += 1;
       } else if (computerChoice == "scissors") {
-        alert("YOU WIN! ROCK BEATS SCISSORS");
+        winnerAnnouncement = ("YOU WIN! ROCK BEATS SCISSORS");
         humanScore += 1;
       }
     } else if (humanChoice == "paper") {
       if (computerChoice == "rock") {
-        alert("YOU WIN! PAPER BEATS ROCK");
+        winnerAnnouncement = ("YOU WIN! PAPER BEATS ROCK");
         humanScore += 1;
       } else if (computerChoice == "paper") {
-        alert("TIE!");
+        winnerAnnouncement = ("TIE!");
         computerScore += 1;
         humanScore += 1;
       } else if (computerChoice == "scissors") {
-        alert("YOU LOOSE! SCISSORS BEATS PAPER");
+        winnerAnnouncement = ("YOU LOOSE! SCISSORS BEATS PAPER");
         computerScore += 1;
       }
     } else {
       // humanChoice == scissors
       if (computerChoice == "rock") {
-        alert("YOU LOOSE! ROCK BEATS SCISSORS");
+        winnerAnnouncement = ("YOU LOOSE! ROCK BEATS SCISSORS");
         computerScore += 1;
       } else if (computerChoice == "paper") {
-        alert("YOU WIN! SCISSORS BEATS PAPER");
+        winnerAnnouncement = ("YOU WIN! SCISSORS BEATS PAPER");
         humanScore += 1;
       } else if (computerChoice == "scissors") {
-        alert("TIE!");
+        winnerAnnouncement = ("TIE!");
         computerScore += 1;
         humanScore += 1;
       }
     }
+    humanScoreH3.textContent = `Human Score: ${humanScore}`;
+    computerScoreH3.textContent = `Computer Score: ${computerScore}`;
+    if(humanScore == 5 || computerScore == 5){
+      winnerAnnouncementH3.style.color = "gold";
+      winnerAnnouncement = announceWin();
+      return {playGame, playRound}; // BUG: why isn't this terminating the playGame?
+    }
+    else{
+      winnerAnnouncementH3.style.color = "white";
+    }
+    winnerAnnouncementH3.textContent =  winnerAnnouncement;
   };
+    
+    rockButton.addEventListener("click", () => 
+      {
+        playRound("rock", getComputerChoice());
+      });
+    paperButton.addEventListener("click", () => 
+      {
+        playRound("paper", getComputerChoice());
+      });
+    scissorsButton.addEventListener("click", () => 
+      {
+        playRound("scissors", getComputerChoice());
+      });
+})();
 
-  /*
-  for (let i = 0; i < 5; i++) {
-    playRound(getHumanChoice(), getComputerChoice());
-    console.log(`HUMAN SCORE: ${humanScore}`);
-    console.log(`COMPUTER SCORE: ${computerScore}`);
-  }
-  */
-
-    rockButton.addEventListener("click", () => playRound("rock", getComputerChoice()));
-    paperButton.addEventListener("click", () => playRound("paper", getComputerChoice()));
-    scissorsButton.addEventListener("click", () => playRound("scissors", getComputerChoice()));
-
-
-};
-
-playGame();
