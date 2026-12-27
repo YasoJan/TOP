@@ -14,7 +14,10 @@ const grid = [];
 let currGridSize = 16
 modifyGridBtn.addEventListener("click", () => {
     let oldGridSize = currGridSize;
-    currGridSize = prompt("Enter new size of grid (enter one number no larger than 100)");
+    do{
+        currGridSize = parseInt(prompt("Enter new size of grid (enter one number no larger than 100)"));
+    }while(currGridSize > 100 || currGridSize < 1 ||typeof currGridSize !== "number");
+
     gridDestroyer(oldGridSize);
     gridBuilder(currGridSize);
 });
