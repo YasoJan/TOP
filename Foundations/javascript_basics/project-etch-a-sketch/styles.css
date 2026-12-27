@@ -18,18 +18,17 @@ body{
 }
 .container {
     display: flex;
+    height: 500px;
+    width: 500px;
     max-height: 500px;
     max-width: 500px;
     flex-wrap: wrap;
     border: 2px solid black;
-    overflow: hidden;
     background-color: black;
 }
 .cell{
-    border: 1px solid black;
+    border: 1px solid white;
     display: flex;
-    flex-grow: 1;
-    flex-shrink: 1;
 }
 .modify-grid-btn{
     min-width: 100px;

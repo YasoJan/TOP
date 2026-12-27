@@ -33,8 +33,8 @@ function gridBuilder(gridSize) {
     }
     containerDiv.addEventListener("mouseover", changeColor);
     document.querySelectorAll(".cell").forEach((element) => {
-        element.style.width = `${Math.floor(500 / currGridSize)}px`;
-        element.style.height = `${Math.floor(500 / currGridSize)}px`;
+        element.style.width = `${100/ currGridSize}%`;
+        element.style.height = `${100 / currGridSize}%`;
 });
 }
 gridBuilder(currGridSize);
